@@ -1,0 +1,45 @@
+{
+  "name": "club_impreuna_now",
+  "version": "1.0.0",
+  "main": "src/app.ts",
+  "scripts": {
+    "test": "jest --detectOpenHandles --forceExit",
+    "dev": "ts-node-dev --respawn --transpile-only --clear src/app.ts",
+    "build": "tsc && copyfiles -u 1 src/**/*.json dist",
+    "start": "node dist/app.js",
+    "format": "prettier --write \"src/**/*.{ts,js,json}\"",
+    "lint": "eslint 'src/**/*.{ts,js}'",
+    "prepare": "husky install",
+    "ci:test": "npm run lint && npm run test --silent",
+    "ci:build": "npm run build",
+    "ci:deploy": "npm run ci:build && npm run start"
+  },
+  "keywords": [],
+  "author": "Egor Erygin",
+  "license": "ISC",
+  "description": "Association",
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.9.0",
+    "@types/socket.io": "^3.0.1",
+    "copyfiles": "^2.4.1",
+    "eslint": "^9.15.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "globals": "^15.12.0",
+    "husky": "^8.0.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.3",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.16.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "mongoose": "^8.8.2",
+    "socket.io": "^4.8.1"
+  }
+}
