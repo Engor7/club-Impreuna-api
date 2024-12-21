@@ -13,11 +13,13 @@ const PORT: number = parseInt(process.env.PORT || '3000', 10);
 const isProduction: boolean = process.env.NODE_ENV === 'production';
 const corsOptions: CorsOptions = {
   origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void): void => {
-    const allowedOrigins: string[] = isProduction ? ['https://impreuna.ru'] : ['http://localhost:5050'];
+    const allowedOrigins: string[] = isProduction ? ['https://impreuna.ru'] : ['https://imp.ru.tuna.am'];
 
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
+      console.log('2');
     } else {
+      console.log(1);
       callback(new Error('Not allowed by CORS'));
     }
   },
@@ -48,7 +50,7 @@ const startServer: () => Promise<void> = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log('Server started successful');
+      console.log('Server started successful', PORT);
     });
   } catch (error) {
     console.error('Error during server startup: ', error);
