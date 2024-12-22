@@ -24,8 +24,8 @@ const limiter: RateLimitRequestHandler = rateLimit({
 const allowedOrigin: string = process.env.ALLOWED_ORIGIN || '';
 
 const corsOptions: CorsOptions = {
-  origin: (origin: string | undefined, callback) => {
-    if (!origin || allowedOrigin) {
+  origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+    if (!origin || origin === allowedOrigin) {
       return callback(null, true);
     }
     return callback(new Error('Not allowed by CORS'));
