@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-export const connectDB: () => Promise<void> = async () => {
+export const connectDB: () => Promise<void> = async (): Promise<void> => {
   const mongoUri = `mongodb://${process.env.MONGODB_USERNAME ?? ''}:${encodeURIComponent(
     process.env.MONGODB_PASSWORD ?? ''
   )}@${process.env.MONGODB_HOST ?? ''}:${process.env.MONGODB_PORT ?? ''}/${

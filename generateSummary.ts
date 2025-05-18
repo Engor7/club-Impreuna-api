@@ -6,6 +6,23 @@ const SRC_DIR = path.resolve(__dirname, 'src');
 // Имя файла для сохранения результата
 const OUTPUT_FILE = path.resolve(__dirname, 'srcSummary.txt');
 
+// Список файлов и папок, которые нужно игнорировать
+const IGNORED_PATHS = [
+  'src/utils/validateTelegram.ts',
+  'src/config',
+  'src/interfaces',
+  'src/types',
+  'src/routes/devRoutes.ts',
+];
+
+// Функция проверки, нужно ли игнорировать путь
+function shouldIgnore(filePath: string): boolean {
+  return IGNORED_PATHS.some((ignoredPath) => {
+    const absoluteIgnoredPath = path.resolve(__dirname, ignoredPath);
+    return filePath.startsWith(absoluteIgnoredPath);
+  });
+}
+
 // Рекурсивно обходит директорию и собирает пути к файлам
 function getAllFiles(dirPath: string, filesArray: string[] = []): string[] {
   const files = fs.readdirSync(dirPath);
@@ -13,8 +30,7 @@ function getAllFiles(dirPath: string, filesArray: string[] = []): string[] {
   files.forEach((file) => {
     const fullPath = path.join(dirPath, file);
 
-    // Игнорируем файлы и папки, которые не нужны
-    if (file === '.DS_Store') return; // Пропускаем `.DS_Store`
+    if (file === '.DS_Store' || shouldIgnore(fullPath)) return; // Пропускаем ненужные файлы и папки
 
     if (fs.statSync(fullPath).isDirectory()) {
       getAllFiles(fullPath, filesArray); // Если папка, обходим её рекурсивно

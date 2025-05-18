@@ -22,8 +22,12 @@
   "devDependencies": {
     "@eslint/js": "^9.15.0",
     "@types/express": "^5.0.0",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/mime-types": "^2.1.4",
+    "@types/multer": "^1.4.12",
     "@types/node": "^22.9.0",
     "@types/socket.io": "^3.0.1",
+    "@types/uuid": "^10.0.0",
     "copyfiles": "^2.4.1",
     "eslint": "^9.15.0",
     "eslint-config-prettier": "^9.0.0",
@@ -38,15 +42,24 @@
     "typescript-eslint": "^8.16.0"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.738.0",
     "cors": "^2.8.5",
+    "crypto": "^1.0.1",
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
     "express-mongo-sanitize": "^2.2.0",
     "express-rate-limit": "^7.5.0",
     "express-validator": "^7.2.0",
+    "heic-convert": "^2.1.0",
     "helmet": "^8.0.0",
-    "mongoose": "^8.8.2",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mime-types": "^2.1.35",
+    "mongoose": "8.9.5",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.33.5",
     "socket.io": "^4.8.1",
-    "winston": "^3.17.0"
+    "winston": "^3.17.0",
+    "xss": "^1.0.15"
   }
 }
