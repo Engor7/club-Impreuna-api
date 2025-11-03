@@ -1,93 +1,155 @@
 # Club Impreuna Now
 
+Backend API для социального приложения "Club Impreuna" - платформы для объединения людей по интересам и городам.
 
+## 📋 Описание проекта
 
-## Getting started
+Проект представляет собой RESTful API, разработанный на Node.js + TypeScript с использованием Express.js. Приложение предоставляет возможности для:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- 🔐 Авторизации через Telegram Mini App
+- 👤 Управления профилем пользователя (имя, фото, описание, предпочтения)
+- 🌍 Работы с городами и локациями
+- 📸 Загрузки и обработки изображений (конвертация HEIC, сжатие, оптимизация)
+- 🔒 Безопасности: защита от XSS, NoSQL инъекций, HPP атак
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 🛠 Технологический стек
 
-## Add your files
+- **Backend:** Node.js, Express.js, TypeScript
+- **База данных:** MongoDB + Mongoose
+- **Аутентификация:** JWT, Telegram WebApp
+- **Хранилище файлов:** AWS S3 (Timeweb Cloud)
+- **Безопасность:** Helmet, express-mongo-sanitize, XSS protection
+- **Обработка изображений:** Sharp, heic-convert
+- **Логирование:** Winston
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## 🚀 Быстрый старт
+
+### Предварительные требования
+
+- Node.js >= 16.x
+- MongoDB >= 5.x
+- npm или yarn
+
+### Установка
+
+1. **Клонируйте репозиторий:**
+```bash
+git clone https://github.com/Engor7/club-Impreuna-api.git
+cd club-Impreuna-api
+```
+
+2. **Установите зависимости:**
+```bash
+npm install
+```
+
+3. **Настройте переменные окружения:**
+
+Скопируйте `.env.example` в `.env` и заполните все необходимые значения:
+```bash
+cp .env.example .env
+```
+
+Заполните следующие переменные в файле `.env`:
+```env
+# Server Configuration
+PORT=3000
+ALLOWED_ORIGIN=https://your-frontend-domain.com
+
+# MongoDB Configuration
+MONGODB_USERNAME=your_username
+MONGODB_PASSWORD=your_password
+MONGODB_HOST=localhost
+MONGODB_PORT=27017
+MONGODB_DBNAME=club_impreuna
+
+# JWT Configuration
+JWT_SECRET=your_super_secret_jwt_key_here
+
+# Telegram Bot Configuration
+BOT_TOKEN=your_telegram_bot_token
+
+# AWS S3 Configuration (Timeweb Cloud)
+S3_ENDPOINT=https://s3.timeweb.cloud
+S3_REGION=ru-1
+S3_ACCESS_KEY_ID=your_access_key
+S3_SECRET_ACCESS_KEY=your_secret_key
+S3_BUCKET_NAME=your_bucket_name
+```
+
+4. **Запустите проект:**
+
+**Режим разработки:**
+```bash
+npm run dev
+```
+
+**Production сборка:**
+```bash
+npm run build
+npm start
+```
+
+Сервер запустится на `http://localhost:3000` (или на порту, указанном в `.env`)
+
+## 📁 Структура проекта
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/domnule_gor_now/club_impreuna_now.git
-git branch -M main
-git push -uf origin main
+src/
+├── app.ts                 # Главный файл приложения
+├── config/               # Конфигурация (БД, S3)
+├── controllers/          # Контроллеры для обработки запросов
+├── middlewares/          # Middleware (авторизация, загрузка файлов)
+├── models/              # Mongoose модели
+├── routes/              # Определение маршрутов
+├── interfaces/          # TypeScript интерфейсы
+├── types/               # Кастомные типы TypeScript
+└── utils/               # Утилиты (валидация, хелперы)
 ```
 
-## Integrate with your tools
+## 🔧 Доступные команды
 
-- [ ] [Set up project integrations](https://gitlab.com/domnule_gor_now/club_impreuna_now/-/settings/integrations)
+```bash
+npm run dev          # Запуск в режиме разработки
+npm run build        # Сборка проекта
+npm start            # Запуск production версии
+npm run lint         # Проверка кода линтером
+npm run format       # Форматирование кода (Prettier)
+npm test             # Запуск тестов
+```
 
-## Collaborate with your team
+## 🌐 API Endpoints
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### Аутентификация
+- `POST /api/auth/login` - Авторизация через Telegram
 
-## Test and Deploy
+### Пользователь
+- `GET /api/user/profile` - Получить профиль
+- `PUT /api/user/name` - Обновить имя
+- `PUT /api/user/about` - Обновить описание
+- `PUT /api/user/purpose` - Обновить цель
+- `PUT /api/user/preferences` - Обновить предпочтения
+- `POST /api/user/avatar` - Загрузить аватар
 
-Use the built-in continuous integration in GitLab.
+### Города
+- `GET /api/cities` - Получить список городов
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## 🔐 Безопасность
 
-***
+Проект включает множество мер безопасности:
+- Валидация данных от Telegram
+- JWT токены с проверкой сессий
+- Защита от XSS атак
+- Защита от NoSQL инъекций
+- Защита от HPP (HTTP Parameter Pollution)
+- Helmet для установки security headers
+- CORS настройка
+- Rate limiting (опционально)
 
-# Editing this README
+## 👨‍💻 Автор
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+**Egor Erygin**
 
-## Suggestions for a good README
+## 📄 Лицензия
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+ISC

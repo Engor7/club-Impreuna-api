@@ -6,7 +6,7 @@ import { s3Client } from '../config/s3';
 import { createResponse } from '../utils/responseHelper';
 import heicConvert from 'heic-convert';
 
-const BUCKET_NAME = '320d6128-c3b021bb-59f1-4c90-b27e-4428e48b03c6';
+const BUCKET_NAME = process.env.S3_BUCKET_NAME || '';
 
 export async function compressAndResize(
   originalBuffer: Buffer,
